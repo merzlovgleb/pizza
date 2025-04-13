@@ -1,0 +1,14 @@
+services:
+  db:
+    image: postgres:16.0
+    ports:
+      - '15432:5432'
+    environment:
+      POSTGRES_USER: pizza
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: pizza_db
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
