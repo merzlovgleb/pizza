@@ -7,6 +7,11 @@ CREATE TYPE status AS enum (
     'cancelled by client',
     'cancelled by point'
     );
+CREATE TABLE IF NOT EXISTS addresses
+(
+    id    uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    value varchar(180) NOT NULL
+);
 
 CREATE TABLE IF NOT EXISTS points
 (
@@ -16,11 +21,6 @@ CREATE TABLE IF NOT EXISTS points
     is_open    bool             DEFAULT TRUE
 );
 
-CREATE TABLE IF NOT EXISTS addresses
-(
-    id    uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-    value varchar(180) NOT NULL
-);
 
 CREATE TABLE IF NOT EXISTS users
 (

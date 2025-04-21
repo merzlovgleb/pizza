@@ -8,5 +8,4 @@ class PizzaApplication
 
 fun main(args: Array<String>) {
     runApplication<PizzaApplication>(*args)
-    println("пися")
 }
