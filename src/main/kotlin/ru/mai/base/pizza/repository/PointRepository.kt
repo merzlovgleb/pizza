@@ -36,4 +36,10 @@ class PointRepository(
         return query.resultList.map { it as Point }
     }
 
+    fun findById(addressFromId: UUID): Point? {
+        val query = em.createQuery("from Point a where a.id = :addressFromId", Point::class.java)
+
+        return query.resultList.firstOrNull()
+    }
+
 }
