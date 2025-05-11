@@ -6,3 +6,11 @@ spring:
     url: jdbc:postgresql://localhost:15432/pizza_db
     username: pizza
     password: password
+  jpa:
+    hibernate:
+      show_sql: true
+      format_sql: true
+      ddl-auto: update
+logging:
+  level:
+    org.hibernate.SQL: DEBUG
