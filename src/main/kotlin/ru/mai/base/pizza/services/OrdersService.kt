@@ -17,8 +17,9 @@ class OrdersService(
 ) {
 
     fun createOrder(dto: CreateOrderDto) {
-        val owner = userRepository.findById(dto.ownerId)
-            ?: throw IllegalArgumentException("Пользователь с id=${dto.ownerId} не найден")
+        val owner =
+            userRepository.findByEmail(dto.ownerEmail)
+                ?: throw IllegalArgumentException("Пользователь с id=${dto.ownerEmail} не найден")
         val from = pointRepository.findById(dto.addressFromId)
             ?: throw IllegalArgumentException("Точка с id=${dto.addressFromId} не найдена")
         val to = addressRepository.findById(dto.addressToId)

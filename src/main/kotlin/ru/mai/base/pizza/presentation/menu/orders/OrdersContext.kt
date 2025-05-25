@@ -13,7 +13,7 @@ class OrdersContext {
     var filteredOrders: List<Order> = emptyList()
 
     // Для создания заказа
-    var ownerId: Long = 0
+    var ownerEmail: String = ""
     var cost: BigDecimal = BigDecimal.ZERO
     var addressFromId: UUID = UUID.randomUUID()
     var addressToId: UUID = UUID.randomUUID()

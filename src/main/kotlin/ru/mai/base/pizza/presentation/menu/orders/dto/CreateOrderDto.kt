@@ -5,7 +5,7 @@ import java.time.LocalDateTime
 import java.util.UUID
 
 data class CreateOrderDto(
-    val ownerId: Long,
+    val ownerEmail: String,
     val cost: BigDecimal,
     val addressFromId: UUID,
     val addressToId: UUID,

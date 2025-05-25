@@ -40,7 +40,7 @@ data class UserRepository(
     }
 
     @Transactional(readOnly = true)
-    fun findByEmail(email: String): MutableList<User>? {
+    fun findByEmail(email: String): User? {
         val query = em.createQuery(
             """
                 select u from User u where u.email = :email
@@ -49,7 +49,10 @@ data class UserRepository(
 
         query.setParameter("email", email)
 
-        return query.resultList.map { it as User }.toMutableList()
+        return query.resultList
+            .map { it as User }
+            .toMutableList()
+            ?.first()
     }
 
     fun findByBirthDate(birthDate: LocalDate): MutableList<User>? {

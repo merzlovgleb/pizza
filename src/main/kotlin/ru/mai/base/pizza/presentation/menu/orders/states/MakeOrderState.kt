@@ -1,6 +1,7 @@
 package ru.mai.base.pizza.presentation.menu.orders.states
 
 import org.springframework.stereotype.Component
+import ru.mai.base.pizza.config.AuthorizationHolder
 import ru.mai.base.pizza.presentation.menu.State
 import ru.mai.base.pizza.presentation.menu.orders.OrdersContext
 import ru.mai.base.pizza.presentation.menu.orders.dto.CreateOrderDto
@@ -13,7 +14,8 @@ import java.util.*
 
 @Component
 class MakeOrderState(
-    private val ordersService: OrdersService
+    private val ordersService: OrdersService,
+    private val authorizationHolder: AuthorizationHolder,
 ) : State<OrdersContext> {
 
     private var step = OrderCreationStep.SELECT_USER
@@ -26,8 +28,8 @@ class MakeOrderState(
     override fun handleInput(input: String, context: OrdersContext): State<OrdersContext>? {
         when (step) {
             OrderCreationStep.SELECT_USER -> {
-                context.ownerId = input.toLongOrNull()
-                    ?: return retry("ID пользователя должен быть числом", context)
+                context.ownerEmail = input
+
                 step = OrderCreationStep.ENTER_COST
             }
 
@@ -60,7 +62,7 @@ class MakeOrderState(
                 }
                 // Всё заполнено — создаём заказ
                 val dto = CreateOrderDto(
-                    ownerId = context.ownerId,
+                    ownerEmail = context.ownerEmail,
                     cost = context.cost,
                     addressFromId = context.addressFromId,
                     addressToId = context.addressToId,
